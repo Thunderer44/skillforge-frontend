@@ -21,7 +21,7 @@ export default function Dashboard() {
       try {
         const token = localStorage.getItem("authToken");
         const response = await fetch(
-          "http://localhost:5000/api/courses/my-courses/enrolled",
+          `${import.meta.env.VITE_API_URL}/api/courses/my-courses/enrolled`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -148,7 +148,7 @@ export default function Dashboard() {
                 Explore available courses and start your learning journey.
               </p>
               <button
-                onClick={() => navigate("/")}
+                onClick={() => navigate("/courses")}
                 className="mt-4 inline-flex items-center justify-center rounded-full bg-orange-500 px-6 py-2 text-sm font-semibold text-white shadow-md shadow-orange-200 transition hover:bg-orange-600"
               >
                 Explore Courses
