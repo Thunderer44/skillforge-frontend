@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import User from "../../../skillforge-backend/src/models/User";
 
 export default function CourseDetails() {
   const { courseId } = useParams();
   const navigate = useNavigate();
   const { user, isAuthenticated, logout } = useAuth();
+
+  const [isEnrolled, setisEnrolled] = useState(null);
 
   const [course, setCourse] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -36,6 +39,10 @@ export default function CourseDetails() {
 
         const data = await response.json();
         setCourse(data);
+
+        if (data.enrolledUsers.includes(user._id)) {
+          setisEnrolled(true);
+        }
       } catch (err) {
         console.error("Failed to fetch course:", err);
         setError("Unable to load course details right now.");
@@ -225,12 +232,21 @@ export default function CourseDetails() {
                 >
                   Back to Courses
                 </button>
-                <button
-                  onClick={handleEnroll}
-                  className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white hover:text-orange-700"
-                >
-                  Enroll
-                </button>
+                {isEnrolled ? (
+                  <button
+                    onClick={() => navigate(`/courses/${courseId}/modules`)}
+                    className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white hover:text-orange-700"
+                  >
+                    Continue Course
+                  </button>
+                ) : (
+                  <button
+                    onClick={handleEnroll}
+                    className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white hover:text-orange-700"
+                  >
+                    Enroll
+                  </button>
+                )}
               </div>
             </div>
 

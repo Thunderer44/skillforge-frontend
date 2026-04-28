@@ -8,6 +8,8 @@ import Dashboard from "./components/Dashboard";
 import { AuthProvider } from "./context/AuthContext";
 import ExploreCourses from "./components/Courses";
 import CourseDetails from "./components/CourseDetails";
+import CourseModules from "./components/CourseModules";
+import ModuleDetail from "./components/ModuleDetail";
 
 function App() {
   return (
@@ -20,6 +22,14 @@ function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/courses" element={<ExploreCourses />} />
           <Route path="/courses/:courseId" element={<CourseDetails />} />
+          <Route
+            path="/courses/:courseId/modules"
+            element={<CourseModules />}
+          />
+          <Route
+            path="/courses/:courseId/modules/:moduleId"
+            element={<ModuleDetail />}
+          />
         </Routes>
       </Router>
     </AuthProvider>
