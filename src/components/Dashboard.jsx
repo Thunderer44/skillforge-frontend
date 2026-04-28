@@ -21,7 +21,7 @@ export default function Dashboard() {
       try {
         const token = localStorage.getItem("authToken");
         const response = await fetch(
-          "http://localhost:5000/api/courses/my-courses/enrolled",
+          `${import.meta.env.VITE_API_URL}/api/courses/my-courses/enrolled`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -148,7 +148,7 @@ export default function Dashboard() {
                 Explore available courses and start your learning journey.
               </p>
               <button
-                onClick={() => navigate("/")}
+                onClick={() => navigate("/courses")}
                 className="mt-4 inline-flex items-center justify-center rounded-full bg-orange-500 px-6 py-2 text-sm font-semibold text-white shadow-md shadow-orange-200 transition hover:bg-orange-600"
               >
                 Explore Courses
@@ -172,7 +172,10 @@ export default function Dashboard() {
                     <span className="text-xs font-semibold text-orange-600 uppercase tracking-wide">
                       {course.modules?.length || 0} Modules
                     </span>
-                    <button className="rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-700 transition hover:bg-orange-200">
+                    <button
+                      onClick={() => navigate(`/courses/${course._id}/modules`)}
+                      className="rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-700 transition hover:bg-orange-200"
+                    >
                       Continue
                     </button>
                   </div>
@@ -192,7 +195,7 @@ export default function Dashboard() {
               </p>
             </div>
             <button
-              onClick={() => navigate("/")}
+              onClick={() => navigate("/courses")}
               className="rounded-full bg-white px-6 py-2 text-sm font-semibold text-orange-700 transition hover:bg-orange-50"
             >
               Browse Courses

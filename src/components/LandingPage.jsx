@@ -121,7 +121,7 @@ export default function LandingPage() {
                     Go to Dashboard
                   </button>
                   <button
-                    onClick={() => navigate("/#courses")}
+                    onClick={() => navigate("/courses")}
                     className="inline-flex items-center justify-center rounded-full border border-orange-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-orange-50"
                   >
                     Explore Courses
